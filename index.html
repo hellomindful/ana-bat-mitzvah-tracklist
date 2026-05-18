@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ana's Golden Bat Mitzvah - Track List</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+    
+    body {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        background: linear-gradient(135deg, #0a1a3d 0%, #1a2f5a 100%);
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+    }
+    
+    .container {
+        max-width: 360px;
+        width: 100%;
+    }
+    
+    .ipod-container {
+        background: linear-gradient(135deg, #0f2557 0%, #1a3a7a 100%);
+        border-radius: 16px;
+        padding: 24px;
+        box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+    }
+    
+    .screen {
+        background: #f7f7f7;
+        border-radius: 12px;
+        padding: 20px 16px;
+        margin-bottom: 20px;
+    }
+    
+    .header {
+        text-align: center;
+        margin-bottom: 16px;
+    }
+    
+    .vinyl-icon {
+        width: 48px;
+        height: 48px;
+        background: linear-gradient(135deg, #d4af37 0%, #f4d03f 100%);
+        border-radius: 50%;
+        margin: 0 auto 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 2px 8px rgba(212,175,55,0.3);
+    }
+    
+    .vinyl-icon i {
+        font-size: 28px;
+        color: #0f2557;
+    }
+    
+    .now-playing {
+        font-size: 11px;
+        font-weight: 500;
+        color: #666;
+        letter-spacing: 0.5px;
+    }
+    
+    .title {
+        font-size: 15px;
+        font-weight: 500;
+        color: #0f2557;
+        margin-top: 2px;
+    }
+    
+    .subtitle {
+        font-size: 12px;
+        color: #999;
+        margin-top: 1px;
+    }
+    
+    .tracklist {
+        max-height: 340px;
+        overflow-y: auto;
+        margin: 16px 0;
+        border-top: 0.5px solid #ddd;
+        border-bottom: 0.5px solid #ddd;
+    }
+    
+    .track {
+        display: flex;
+        align-items: center;
+        padding: 10px 8px;
+        border-bottom: 0.5px solid #f0f0f0;
+    }
+    
+    .track:last-child {
+        border-bottom: none;
+    }
+    
+    .track-number {
+        font-size: 13px;
+        font-weight: 500;
+        color: #0f2557;
+        min-width: 20px;
+    }
+    
+    .track-info {
+        flex: 1;
+        margin-left: 12px;
+    }
+    
+    .track-title {
+        font-size: 13px;
+        font-weight: 500;
+        color: #0f2557;
+    }
+    
+    .track-desc {
+        font-size: 11px;
+        color: #999;
+        margin-top: 2px;
+    }
+    
+    .bonus-track {
+        margin-top: 16px;
+        padding: 12px;
+        background: linear-gradient(135deg, #d4af37 0%, #f4d03f 100%);
+        border-radius: 8px;
+        text-align: center;
+    }
+    
+    .bonus-label {
+        font-size: 11px;
+        font-weight: 500;
+        color: #0f2557;
+        letter-spacing: 0.3px;
+    }
+    
+    .bonus-title {
+        font-size: 13px;
+        font-weight: 500;
+        color: #0f2557;
+        margin-top: 2px;
+    }
+    
+    .click-wheel {
+        background: #f7f7f7;
+        border-radius: 50%;
+        width: 200px;
+        height: 200px;
+        margin: 0 auto;
+        position: relative;
+        box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+    }
+    
+    .wheel-inner {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 160px;
+        height: 160px;
+        border-radius: 50%;
+        border: 8px solid #e0e0e0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #fff;
+    }
+    
+    .wheel-center {
+        width: 60px;
+        height: 60px;
+        background: linear-gradient(135deg, #d4af37 0%, #f4d03f 100%);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    
+    .wheel-dot {
+        width: 24px;
+        height: 24px;
+        background: #0f2557;
+        border-radius: 50%;
+    }
+    
+    .wheel-button {
+        position: absolute;
+        top: 75%;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 60px;
+        height: 20px;
+        background: #ddd;
+        border-radius: 10px;
+    }
+    
+    .controls {
+        margin-top: 20px;
+        display: flex;
+        justify-content: center;
+        gap: 28px;
+    }
+    
+    .controls i {
+        font-size: 24px;
+        color: rgba(255,255,255,0.8);
+    }
+    
+    .controls i.play {
+        font-size: 32px;
+        color: #f4d03f;
+    }
+    
+    ::-webkit-scrollbar {
+        width: 6px;
+    }
+    
+    ::-webkit-scrollbar-track {
+        background: transparent;
+    }
+    
+    ::-webkit-scrollbar-thumb {
+        background: #ddd;
+        border-radius: 3px;
+    }
+    
+    ::-webkit-scrollbar-thumb:hover {
+        background: #ccc;
+    }
+</style>
+</head>
+<body>
+<div class="container">
+    <div class="ipod-container">
+        <div class="screen">
+            <div class="header">
+                <div class="vinyl-icon">
+                    <i class="ti ti-vinyl"></i>
+                </div>
+                <div class="now-playing">NOW PLAYING</div>
+                <div class="title">Ana's Golden Bat Mitzvah - Neverending Story</div>
+                <div class="subtitle">July 2026 • 13 tracks</div>
+            </div>
+            
+            <div class="tracklist">
+                <div class="track">
+                    <div class="track-number">1</div>
+                    <div class="track-info">
+                        <div class="track-title">9:15am Bet Shalom</div>
+                        <div class="track-desc">Ana leads Bat Mitzvah Service</div>
+                    </div>
+                </div>
+                
+                <div class="track">
+                    <div class="track-number">2</div>
+                    <div class="track-info">
+                        <div class="track-title">11:15am Kiddush lunch</div>
+                    </div>
+                </div>
+                
+                <div class="track">
+                    <div class="track-number">3</div>
+                    <div class="track-info">
+                        <div class="track-title">Bat & Book Project</div>
+                    </div>
+                </div>
+                
+                <div class="track">
+                    <div class="track-number">4</div>
+                    <div class="track-info">
+                        <div class="track-title">12:15pm Intermission</div>
+                        <div class="track-desc">Optional Wardrobe Change</div>
+                    </div>
+                </div>
+                
+                <div class="track">
+                    <div class="track-number">5</div>
+                    <div class="track-info">
+                        <div class="track-title">6-9pm Smash Park</div>
+                        <div class="track-desc">Dinner & Neverending Dance</div>
+                    </div>
+                </div>
+                
+                <div class="track">
+                    <div class="track-number">6</div>
+                    <div class="track-info">
+                        <div class="track-title">Be Our Guest Pic Booth</div>
+                    </div>
+                </div>
+                
+                <div class="track">
+                    <div class="track-number">7</div>
+                    <div class="track-info">
+                        <div class="track-title">Neverending Mocktails</div>
+                    </div>
+                </div>
+                
+                <div class="track">
+                    <div class="track-number">8</div>
+                    <div class="track-info">
+                        <div class="track-title">Golden Record Karaoke</div>
+                    </div>
+                </div>
+                
+                <div class="track">
+                    <div class="track-number">9</div>
+                    <div class="track-info">
+                        <div class="track-title">Dinner is Served</div>
+                    </div>
+                </div>
+                
+                <div class="track">
+                    <div class="track-number">10</div>
+                    <div class="track-info">
+                        <div class="track-title">The Ana Chapters</div>
+                        <div class="track-desc">Memory Slideshow + (Shhh!)Surprise</div>
+                    </div>
+                </div>
+                
+                <div class="track">
+                    <div class="track-number">11</div>
+                    <div class="track-info">
+                        <div class="track-title">Glow-up Pickleball</div>
+                    </div>
+                </div>
+                
+                <div class="track">
+                    <div class="track-number">12</div>
+                    <div class="track-info">
+                        <div class="track-title">Neverending Dance</div>
+                    </div>
+                </div>
+                
+                <div class="track">
+                    <div class="track-number">13</div>
+                    <div class="track-info">
+                        <div class="track-title">Storybook S'mores</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="bonus-track">
+                <div class="bonus-label">BONUS TRACK</div>
+                <div class="bonus-title">Grab your gift!</div>
+            </div>
+        </div>
+        
+        <div class="click-wheel">
+            <div class="wheel-inner">
+                <div class="wheel-center">
+                    <div class="wheel-dot"></div>
+                </div>
+            </div>
+            <div class="wheel-button"></div>
+        </div>
+        
+        <div class="controls">
+            <i class="ti ti-player-skip-back"></i>
+            <i class="ti ti-player-play play"></i>
+            <i class="ti ti-player-skip-forward"></i>
+        </div>
+    </div>
+</div>
+</body>
+</html>
